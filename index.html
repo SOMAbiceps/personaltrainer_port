@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maciej - Trener Personalny</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #FF6B35;
+      --dark: #1a1a1a;
+      --light: #f5f5f5;
+      --accent: #FFA500;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      background: #fff;
+    }
+
+    /* NAVIGATION */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26, 26, 26, 0.95);
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .cta-button {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .cta-button:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-content h1 {
+      font-size: 80px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .hero-content .highlight {
+      color: var(--primary);
+    }
+
+    .hero-content p {
+      font-size: 28px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 120px 50px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .about-content h2 {
+      font-size: 48px;
+      margin-bottom: 30px;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .about-content h2 span {
+      color: var(--primary);
+    }
+
+    .about-content p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .credentials {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .credential {
+      background: var(--light);
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .credential-title {
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .credential-desc {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* PROGRAMS */
+    .programs {
+      background: var(--light);
+      padding: 120px 50px;
+    }
+
+    .programs h2 {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 60px;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .program-card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+      border-top: 4px solid var(--primary);
+    }
+
+    .program-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+    }
+
+    .program-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .program-card h3 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .program-card p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .program-features {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .program-features li {
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .program-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* RESULTS */
+    .results {
+      padding: 120px 50px;
+    }
+
+    .results h2 {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 20px;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .results-subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 60px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .result-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      aspect-ratio: 4/5;
+    }
+
+    .result-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .result-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.9));
+      padding: 30px;
+      color: #fff;
+    }
+
+    .result-overlay h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .result-stat {
+      text-align: center;
+    }
+
+    .result-stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .result-stat-label {
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    /* PRICING */
+    .pricing {
+      background: var(--dark);
+      color: #fff;
+      padding: 120px 50px;
+    }
+
+    .pricing h2 {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 60px;
+      font-weight: 700;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: rgba(255,255,255,0.05);
+      padding: 40px 30px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.1);
+      transition: all 0.3s;
+    }
+
+    .pricing-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--primary);
+      background: rgba(255, 107, 53, 0.1);
+    }
+
+    .pricing-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .pricing-card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .pricing-price {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .pricing-price span {
+      font-size: 18px;
+      color: #999;
+      font-weight: 400;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: 30px 0;
+    }
+
+    .pricing-features li {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 15px;
+    }
+
+    .pricing-button {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      padding: 15px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .pricing-button:hover {
+      background: var(--accent);
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 120px 50px;
+      background: var(--light);
+    }
+
+    .contact-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact h2 {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .contact-subtitle {
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 60px;
+      color: #666;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 25px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .submit-button {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 40px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+
+    .submit-button:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 60px 50px 30px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 50px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .footer-section p {
+      color: #aaa;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content h1 {
+        font-size: 48px;
+      }
+
+      .hero-content p {
+        font-size: 20px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        padding: 80px 20px;
+      }
+
+      .programs,
+      .results,
+      .pricing,
+      .contact {
+        padding: 80px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .credentials {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section {
+      scroll-margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">MACIEJ</div>
+    <ul class="nav-links">
+      <li><a href="#about">O mnie</a></li>
+      <li><a href="#programs">Programy</a></li>
+      <li><a href="#results">Efekty</a></li>
+      <li><a href="#pricing">Cennik</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <a href="#contact" class="cta-button">Umów trening</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>PRZEKROCZ <span class="highlight">GRANICE</span></h1>
+      <p>Trener Personalny | Transformacje | Motywacja</p>
+      <a href="#contact" class="cta-button">Zacznij Transformację</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <img src="maciej.JPEG" alt="Maciej - Trener Personalny" class="about-image">
+    <div class="about-content">
+      <h2>Cześć, jestem <span>Maciej</span></h2>
+      <p>Jestem certyfikowanym trenerem personalnym z ponad 8-letnim doświadczeniem w branży fitness. Moją pasją jest pomaganie ludziom w osiąganiu ich celów - czy to utrata wagi, budowanie masy mięśniowej, czy poprawa kondycji.</p>
+      <p>Wierzę, że każda transformacja zaczyna się w głowie. Moja metoda łączy profesjonalne podejście do treningu z indywidualnym wsparciem psychologicznym i motywacyjnym.</p>
+      <p>Pomagam nie tylko ćwiczyć - pomagam zmieniać życie. Każdy klient to unikalna historia, którą wspólnie piszemy.</p>
+      
+      <div class="credentials">
+        <div class="credential">
+          <div class="credential-title">🏆 ISSA Certified</div>
+          <div class="credential-desc">Certyfikowany Trener Personalny</div>
+        </div>
+        <div class="credential">
+          <div class="credential-title">💪 200+ Klientów</div>
+          <div class="credential-desc">Udane transformacje</div>
+        </div>
+        <div class="credential">
+          <div class="credential-title">🥇 8 Lat</div>
+          <div class="credential-desc">Doświadczenia w branży</div>
+        </div>
+        <div class="credential">
+          <div class="credential-title">📚 Dietetyka Sportowa</div>
+          <div class="credential-desc">Specjalizacja</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" class="programs">
+    <h2>Moje Programy Treningowe</h2>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">🔥</div>
+        <h3>Redukcja</h3>
+        <p>Skuteczny program spalania tkanki tłuszczowej z zachowaniem masy mięśniowej.</p>
+        <ul class="program-features">
+          <li>Spersonalizowany plan treningowy</li>
+          <li>Plan żywieniowy</li>
+          <li>Monitoring postępów co tydzień</li>
+          <li>Wsparcie motywacyjne 24/7</li>
+        </ul>
+      </div>
+      
+      <div class="program-card">
+        <div class="program-icon">💪</div>
+        <h3>Masa Mięśniowa</h3>
+        <p>Program budowania sylwetki i zwiększania siły mięśniowej.</p>
+        <ul class="program-features">
+          <li>Zaawansowane techniki treningowe</li>
+          <li>Plan suplementacji</li>
+          <li>Dieta na masę</li>
+          <li>Pomiary co 2 tygodnie</li>
+        </ul>
+      </div>
+      
+      <div class="program-card">
+        <div class="program-icon">⚡</div>
+        <h3>Kondycja & Wydolność</h3>
+        <p>Poprawa wytrzymałości, energii i ogólnej sprawności fizycznej.</p>
+        <ul class="program-features">
+          <li>Trening cardio i siłowy</li>
+          <li>Testy wydolnościowe</li>
+          <li>Progresja dostosowana do Ciebie</li>
+          <li>Praca nad mobilnością</li>
+        </ul>
+      </div>
+      
+      <div class="program-card">
+        <div class="program-icon">🎯</div>
+        <h3>Transformacja 360°</h3>
+        <p>Kompleksowa zmiana stylu życia - trening, dieta, mindset.</p>
+        <ul class="program-features">
+          <li>12-tygodniowy program</li>
+          <li>Pełne wsparcie dietetyczne</li>
+          <li>Sesje motywacyjne</li>
+          <li>Gwarancja rezultatów</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="results">
+    <h2>Efekty Moich Klientów</h2>
+    <p class="results-subtitle">Prawdziwe transformacje, prawdziwe rezultaty</p>
+    <div class="results-grid">
+      <div class="result-card">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Transformacja 1">
+        <div class="result-overlay">
+          <h3>Piotr, 32 lata</h3>
+          <div class="result-stats">
+            <div class="result-stat">
+              <div class="result-stat-value">-18kg</div>
+              <div class="result-stat-label">Waga</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value">12 tyg</div>
+              <div class="result-stat-label">Czas</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value">+8kg</div>
+              <div class="result-stat-label">Mięśnie</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="result-card">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Transformacja 2">
+        <div class="result-overlay">
+          <h3>Anna, 28 lat</h3>
+          <div class="result-stats">
+            <div class="result-stat">
+              <div class="result-stat-value">-12kg</div>
+              <div class="result-stat-label">Waga</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value">16 tyg</div>
+              <div class="result-stat-label">Czas</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value">-15%</div>
+              <div class="result-stat-label">Tłuszcz</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="result-card">
+        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600" alt="Transformacja 3">
+        <div class="result-overlay">
+          <h3>Marek, 45 lat</h3>
+          <div class="result-stats">
+            <div class="result-stat">
+              <div class="result-stat-value">-22kg</div>
+              <div class="result-stat-label">Waga</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value">20 tyg</div>
+              <div class="result-stat-label">Czas</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value">+15kg</div>
+              <div class="result-stat-label">Siła</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="pricing">
+    <h2>Cennik</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="pricing-price">200zł<span>/sesja</span></div>
+        <ul class="pricing-features">
+          <li>1 trening w tygodniu</li>
+          <li>Plan treningowy</li>
+          <li>Konsultacje online</li>
+          <li>Monitoring postępów</li>
+        </ul>
+        <button class="pricing-button" onclick="location.href='#contact'">Wybierz</button>
+      </div>
+      
+      <div class="pricing-card featured">
+        <span class="pricing-badge">NAJPOPULARNIEJSZY</span>
+        <h3>Pro</h3>
+        <div class="pricing-price">800zł<span>/mies</span></div>
+        <ul class="pricing-features">
+          <li>2 treningi w tygodniu</li>
+          <li>Pełny plan treningowy</li>
+          <li>Plan żywieniowy</li>
+          <li>Wsparcie 24/7</li>
+          <li>Aplikacja mobilna</li>
+        </ul>
+        <button class="pricing-button" onclick="location.href='#contact'">Wybierz</button>
+      </div>
+      
+      <div class="pricing-card">
+        <h3>Premium</h3>
+        <div class="pricing-price">1500zł<span>/mies</span></div>
+        <ul class="pricing-features">
+          <li>3 treningi w tygodniu</li>
+          <li>Zaawansowany plan</li>
+          <li>Dieta + suplementacja</li>
+          <li>Wsparcie 24/7</li>
+          <li>Masaże regeneracyjne</li>
+          <li>Priorytetowy dostęp</li>
+        </ul>
+        <button class="pricing-button" onclick="location.href='#contact'">Wybierz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="contact-container">
+      <h2>Umów się na trening</h2>
+      <p class="contact-subtitle">Gotowy na zmianę? Napisz do mnie, a umówimy pierwszy trening!</p>
+      
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Imię i nazwisko</label>
+            <input type="text" id="name" name="name" required placeholder="Jan Kowalski">
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefon</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+48 123 456 789">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="jan@example.com">
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="goal">Twój cel</label>
+            <select id="goal" name="goal" required>
+              <option value="">Wybierz cel</option>
+              <option value="redukcja">Redukcja wagi</option>
+              <option value="masa">Budowanie masy</option>
+              <option value="kondycja">Poprawa kondycji</option>
+              <option value="transformacja">Transformacja 360°</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="experience">Doświadczenie</label>
+            <select id="experience" name="experience" required>
+              <option value="">Wybierz</option>
+              <option value="beginner">Początkujący</option>
+              <option value="intermediate">Średniozaawansowany</option>
+              <option value="advanced">Zaawansowany</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Wiadomość</label>
+          <textarea id="message" name="message" required placeholder="Opowiedz mi o swoich celach i oczekiwaniach..."></textarea>
+        </div>
+        
+        <button type="submit" class="submit-button">Wyślij zapytanie</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Maciej</h3>
+        <p>Trener Personalny</p>
+        <p>Certyfikowany ISSA</p>
+      </div>
+      <div class="footer-section">
+        <h3>Kontakt</h3>
+        <p>Tel: +48 123 456 789</p>
+        <p>Email: maciej@trener.pl</p>
+        <p>Kraków, Polska</p>
+      </div>
+      <div class="footer-section">
+        <h3>Social Media</h3>
+        <div class="social-links">
+          <a href="#">📷</a>
+          <a href="#">📘</a>
+          <a href="#">🎵</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Maciej - Trener Personalny. Wszystkie prawa zastrzeżone.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Form handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      try {
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData);
+        
+        if (!data.name || !data.email || !data.phone || !data.goal || !data.message) {
+          alert('Proszę wypełnić wszystkie wymagane pola');
+          return;
+        }
+        
+        console.log('Zgłoszenie:', data);
+        alert('Dziękuję za zgłoszenie! Odezwę się wkrótce, aby umówić pierwszy trening!');
+        this.reset();
+        
+      } catch (error) {
+        console.error('Błąd wysyłania formularza:', error);
+        alert('Wystąpił błąd. Spróbuj ponownie lub skontaktuj się bezpośrednio.');
+      }
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    console.log('Maciej - Personal Trainer website loaded');
+  </script>
+</body>
+</html>
